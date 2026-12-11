@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.1.1](https://github.com/validemail2/valid_email2/compare/v8.1.0...v8.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* remove wayza.com from disposable email list ([#343](https://github.com/validemail2/valid_email2/issues/343)) ([#345](https://github.com/validemail2/valid_email2/issues/345)) ([e7b75ca](https://github.com/validemail2/valid_email2/commit/e7b75cad744bfd8aaf8281d2e8cb0bbf316d8d32))
+
 ## [8.1.0](https://github.com/validemail2/valid_email2/compare/v8.0.0...v8.1.0) (2026-11-28)
 
 
