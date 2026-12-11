@@ -1,6 +1,8 @@
 # ValidEmail2
 [![Gem Version](https://badge.fury.io/rb/valid_email2.png)](http://badge.fury.io/rb/valid_email2)
 
+_The Repo was moved into it's own org, for sake of administrative purposes!_
+
 Validate emails with the help of the `mail` gem instead of some clunky regexp.
 Aditionally validate that the domain has a MX record.
 Optionally validate against a static [list of disposable email services](config/disposable_email_domains.txt).
@@ -157,7 +159,7 @@ address.valid_strict_mx? => true
 address.subaddressed? => false
 ```
 
-For other APIs, please check [lib/valid_email2/address.rb](https://github.com/micke/valid_email2/blob/main/lib/valid_email2/address.rb).
+For other APIs, please check [lib/valid_email2/address.rb](https://github.com/validemail2/valid_email2/blob/main/lib/valid_email2/address.rb).
 
 If you want to allow multibyte characters, set it explicitly.
 

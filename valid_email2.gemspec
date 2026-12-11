@@ -5,11 +5,11 @@ require "valid_email2/version"
 Gem::Specification.new do |spec|
   spec.name          = "valid_email2"
   spec.version       = ValidEmail2::VERSION
-  spec.authors       = ["Micke Lisinge"]
-  spec.email         = ["hi@micke.me"]
+  spec.authors       = ["Micke Lisinge", "Peter Schröder"]
+  spec.email         = ["phoet@posteo.de"]
   spec.description   = 'ActiveModel validation for email. Including MX lookup and disposable email deny list'
   spec.summary       = 'ActiveModel validation for email. Including MX lookup and disposable email deny list'
-  spec.homepage      = "https://github.com/micke/valid_email2"
+  spec.homepage      = "https://github.com/validemail2/valid_email2"
   spec.license       = "MIT"
 
   spec.files         = `git ls-files`.split($/)
@@ -21,7 +21,7 @@ Gem::Specification.new do |spec|
 
   spec.add_development_dependency "bundler", "> 2.0"
   spec.add_development_dependency "rake", "> 12.3"
-  spec.add_development_dependency "securerandom", "0.3.1" # https://github.com/micke/valid_email2/actions/runs/13325070756/job/37216488894
+  spec.add_development_dependency "securerandom", "0.3.1" # https://github.com/validemail2/valid_email2/actions/runs/13325070756/job/37216488894
   spec.add_development_dependency "rspec", "~> 3.5"
   spec.add_development_dependency "rspec-benchmark", "~> 0.6"
   spec.add_development_dependency "net-smtp"
