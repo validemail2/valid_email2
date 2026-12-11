@@ -1,0 +1,44 @@
+name: Remove a domain from the disposable email list
+description: Request removal of a domain that is incorrectly classified as disposable.
+title: "Remove [domain] from the disposable email list"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, verify that the domain is no longer classified as disposable by the sources used to build our list:
+        - [FGRibreau/mailchecker](https://raw.githubusercontent.com/FGRibreau/mailchecker/master/list.txt)
+        - [disposable/disposable-email-domains](https://raw.githubusercontent.com/disposable/disposable-email-domains/master/domains.txt)
+        - [check-mail.org](https://check-mail.org/domain/wayza.com) (replace `wayza.com` with the domain)
+
+        If the domain still appears in either upstream source or check-mail.org, please wait until that source is updated before requesting removal here.
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      description: Enter the domain only, without an email address or URL.
+      placeholder: example.com
+    validations:
+      required: true
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Verification
+      options:
+        - label: I checked both upstream disposable-domain lists above, and this domain is not listed.
+          required: true
+        - label: I checked check-mail.org for this domain, and it is no longer classified as disposable.
+          required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Why should this domain be removed?
+      description: Share relevant context or evidence that the domain provides non-disposable email addresses.
+      placeholder: Describe the issue and include any relevant links.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **A pull request is preferred:** remove the domain from `config/disposable_email_domains.txt` and link the PR here. This repository uses Release Please and Conventional Commits; use a subject such as `fix: remove example.com from disposable email list` so the change is included in the next patch release.
+
+        A merged change will not be available to users until a new version is released. Until then, add the domain to your application's allow list (see the README for the allow-list validation options).
