@@ -81,7 +81,7 @@ module ValidEmail2
     end
 
     def disposable?
-      disposable_domain? || disposable_mx_server?
+      valid? && (disposable_domain? || disposable_mx_server?)
     end
 
     def disposable_domain?

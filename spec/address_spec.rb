@@ -115,6 +115,18 @@ describe ValidEmail2::Address do
     end
   end
 
+  describe "#disposable?" do
+    it "is false if the email cannot be parsed" do
+      address = described_class.new("foo bar@example.com")
+      expect(address.disposable?).to eq false
+    end
+
+    it "is false if the domain is missing" do
+      address = described_class.new("foo")
+      expect(address.disposable?).to eq false
+    end
+  end
+
   describe "caching" do
     let(:email_address) { "example@ymail.com" }
     let(:dns_instance) { ValidEmail2::Dns.new }
