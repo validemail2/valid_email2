@@ -88,6 +88,10 @@ module ValidEmail2
       valid? && domain_is_in?(address.domain, ValidEmail2.disposable_domains)
     end
 
+    def disposable_mx_server?
+      valid? && mx_server_is_in?(ValidEmail2.disposable_domains)
+    end
+
     def allow_listed?
       valid? && domain_is_in?(address.domain, ValidEmail2.allow_list)
     end
@@ -118,10 +122,6 @@ module ValidEmail2
         label.length <= MAX_LABEL_LENGTH &&
         !label.start_with?(HYPHEN_DELIMITER) &&
         !label.end_with?(HYPHEN_DELIMITER)
-    end
-
-    def disposable_mx_server?
-      mx_server_is_in?(ValidEmail2.disposable_domains)
     end
 
     # TODO: (PS) keep this for backward compatibility with the test setup described in the reamde
