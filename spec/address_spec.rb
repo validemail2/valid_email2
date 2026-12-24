@@ -127,6 +127,18 @@ describe ValidEmail2::Address do
     end
   end
 
+  describe "#disposable_mx_server?" do
+    it "is false if the email cannot be parsed" do
+      address = described_class.new("foo bar@example.com")
+      expect(address.disposable_mx_server?).to eq false
+    end
+
+    it "is false if the domain is missing" do
+      address = described_class.new("foo")
+      expect(address.disposable_mx_server?).to eq false
+    end
+  end
+
   describe "caching" do
     let(:email_address) { "example@ymail.com" }
     let(:dns_instance) { ValidEmail2::Dns.new }
@@ -172,11 +184,11 @@ describe ValidEmail2::Address do
       end
 
       it "is false if the MX server is not in the disposable_emails list" do
-        expect(email_instance.send(:disposable_mx_server?)).not_to be_truthy
+        expect(email_instance.disposable_mx_server?).not_to be_truthy
       end
 
       it "is true if the MX server is in the disposable_emails list" do
-        expect(disposable_email_instance.send(:disposable_mx_server?)).to be_truthy
+        expect(disposable_email_instance.disposable_mx_server?).to be_truthy
       end
 
       it "is false and then true when the MX record changes from non-disposable to disposable" do
@@ -184,7 +196,7 @@ describe ValidEmail2::Address do
           .with(disposable_email_instance.address.domain, Resolv::DNS::Resource::IN::MX)
           .and_return(mock_mx_records) # non-disposable MX records
 
-        expect(disposable_email_instance.send(:disposable_mx_server?)).not_to be_truthy
+        expect(disposable_email_instance.disposable_mx_server?).not_to be_truthy
 
         ValidEmail2::Dns.clear_cache
 
@@ -192,7 +204,7 @@ describe ValidEmail2::Address do
           .with(disposable_email_instance.address.domain, Resolv::DNS::Resource::IN::MX)
           .and_return(mock_disposable_mx_records) # disposable MX records
 
-        expect(disposable_email_instance.send(:disposable_mx_server?)).to be_truthy
+        expect(disposable_email_instance.disposable_mx_server?).to be_truthy
       end
 
       context "when the domain has several MX servers" do
