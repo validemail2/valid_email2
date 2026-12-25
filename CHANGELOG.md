@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.1.2](https://github.com/validemail2/valid_email2/compare/v8.1.1...v8.1.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* remove amazonaws.com and other real domains from disposable email list ([#356](https://github.com/validemail2/valid_email2/issues/356)) ([ad6e031](https://github.com/validemail2/valid_email2/commit/ad6e03158e6f526c1a24a22edd20b10c47486297))
+* remove home.ne.jp, tnc.ne.jp and zaq.ne.jp from disposable email list ([#353](https://github.com/validemail2/valid_email2/issues/353)) ([a1fead9](https://github.com/validemail2/valid_email2/commit/a1fead999186e29bf242a50558996bf479eab688))
+* return false from disposable? for invalid addresses ([#355](https://github.com/validemail2/valid_email2/issues/355)) ([8d18587](https://github.com/validemail2/valid_email2/commit/8d1858758391f2a4ce8ced6147476cd126ffeb7d))
+
 ## [8.1.1](https://github.com/validemail2/valid_email2/compare/v8.1.0...v8.1.1) (2026-12-17)
 
 
