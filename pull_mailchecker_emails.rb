@@ -18,6 +18,9 @@ allow_listed_emails = %w[
   net.ua kommespaeter.de alpenjodel.de ac.id biz.id co.id desa.id go.id mil.id my.id net.id or.id ponpes.id sch.id web.id directbox.com embarqmail.com
   unlimit.com reallyfast.info dreamhost.com ecmail.com google.com
   lilo.org wayza.com ybb.ne.jp home.ne.jp tnc.ne.jp zaq.ne.jp
+  amazon.com amazonaws.com comcast.com debian.org firefox.com kroger.com namecheap.com
+  sony.com ticketmaster.com tulane.edu twitter.com whatsapp.com zendesk.com
+  126.com 189.cn bigmir.net q.com rr.com sohu.com wo.com.cn yeah.net
 ]
 
 existing_emails = File.open("config/disposable_email_domains.txt") { |f| f.read.split("\n") }
