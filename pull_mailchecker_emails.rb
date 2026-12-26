@@ -21,6 +21,7 @@ allow_listed_emails = %w[
   amazon.com amazonaws.com comcast.com debian.org firefox.com kroger.com namecheap.com
   sony.com ticketmaster.com tulane.edu twitter.com whatsapp.com zendesk.com
   126.com 189.cn bigmir.net q.com rr.com sohu.com wo.com.cn yeah.net
+  xmail.com
 ]
 
 existing_emails = File.open("config/disposable_email_domains.txt") { |f| f.read.split("\n") }
