@@ -1,5 +1,14 @@
 # Changelog
 
+## [8.1.3](https://github.com/validemail2/valid_email2/compare/v8.1.2...v8.1.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* remove companies and a school from disposable email list ([#361](https://github.com/validemail2/valid_email2/issues/361)) ([b4612f5](https://github.com/validemail2/valid_email2/commit/b4612f508f72ad1894d12827f0b16ee542af44a2))
+* remove mail.com and other permanent mailbox providers from disposable email list ([#360](https://github.com/validemail2/valid_email2/issues/360)) ([b005434](https://github.com/validemail2/valid_email2/commit/b00543406716f80e4596cccc6b6f89b5f79d2b8d))
+* remove universities and public bodies from disposable email list ([#358](https://github.com/validemail2/valid_email2/issues/358)) ([1d59008](https://github.com/validemail2/valid_email2/commit/1d5900846c0c3f21f1c90349ae60f21cd788df4c))
+
 ## [8.1.2](https://github.com/validemail2/valid_email2/compare/v8.1.1...v8.1.2) (2026-12-25)
 
 
