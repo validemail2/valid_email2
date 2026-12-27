@@ -26,6 +26,12 @@ allow_listed_emails = %w[
   untels.edu.pe wzut.edu.cn blackpoolsixth.ac.uk dallas.gov hackney.gov.uk incirliova.bel.tr gra.gov.gy
 ]
 
+# Domains that the disposable project has reviewed and found not to be disposable
+whitelist_url = "https://raw.githubusercontent.com/disposable/disposable/master/whitelist.txt"
+whitelist = Net::HTTP.get_response(URI.parse(whitelist_url))
+whitelist.value # raises unless the response is a success
+allow_listed_emails += whitelist.body.lines.map { |line| line.sub(/#.*/, "").strip.downcase }.reject(&:empty?)
+
 existing_emails = File.open("config/disposable_email_domains.txt") { |f| f.read.split("\n") }
 
 remote_emails = [
